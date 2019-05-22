@@ -6,12 +6,17 @@ CANDEX is a collection of functions that allows extraction of the data from a Ne
 
 2- read a rotate lat/lon gridded data or model to any shapefile
 
-3- map a non-regular shapefile data, such as thisoon polygon for example, to any shapefile such as sub-basin.
+3- map a non-regular shapefile data, such as Thiessen polygon for example, to any shapefile such as sub-basin.
 
-The code can be used for the following purpsues:
+The code can be used for the following purposes:
 
-1- calculation of forcing varibale, such as preciptiationm or temprature and other varibale for the 
+1- Calculation of forcing variables, such as precipitation or temperature and other variables for the effortless model set up. This transfer can be from Thiessen polygon or gridded data.
 
-2- mapping of model values at grid or any other shape to another model configuration such as routing.
+2- Mapping the output of a model to force another model, such as providing the gridded model output in sub-basin for routing.
 
 3- the model is used in the area in which i sloca
+
+advantages of the code:
+
+1- No manual ID is needed. The code needs an ID for any target value but it works with lat/lon instead of ID. this reduce the chance of confusion in mapping the source to sink polygons.
+
