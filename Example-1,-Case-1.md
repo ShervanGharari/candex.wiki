@@ -2,6 +2,6 @@ In this example, we extract the average daily temperature for one year from WFDE
 
 The data is provided in monthly data sets for example the model
 
-'''python
+```python
 a = a
-'''
+```
