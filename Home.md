@@ -8,13 +8,11 @@ CANDEX is a collection of functions that allows extraction of the data from a Ne
 
 The code can be used for the following purposes:
 
-1. Calculation of forcing variables, such as precipitation or temperature and other variables for the effortless model set up. This transfer can be from Thiessen polygon or gridded data.
-
+1. Calculation of forcing variables, such as precipitation or temperature and other variables for the effortless model set up. This transfer can be from Thiessen polygon or gridded data, for example.
 2. Mapping the output of a model to force another model, such as providing the gridded model output in sub-basin for routing.
 
-3. the model is used in the area in which i sloca
+Features of the functions:
 
-advantages of the code:
-
-1- No manual ID is needed. The code needs an ID for any target value but it works with lat/lon instead of ID. this reduce the chance of confusion in mapping the source to sink polygons.
-
+1. No manual ID is needed. The code needs an ID for any target value but it works with lat/lon instead of ID. This reduces the chance of confusion in mapping the source to sink polygons.
+2. The code can handle varying resolution and jump in the NetCDF file. in any itteration, the user can ask the grided shapefile to be generated and intersected with the target polygon.
+3. It can redo the calculation for a shapefile many times over many files if the files are separated for yearly, monthly or daily time period.
