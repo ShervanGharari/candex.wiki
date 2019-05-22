@@ -13,14 +13,14 @@ nc_name = 'local_dir/*199*.nc' # all the nc file for 1990s will be ready (time p
 nc_name = 'local_dir/*.nc' # all the nc files will be read
 ```
 
-The next step is to provide the target shapefile.
+The next step is to provide the target shapefile. In this example, the target shapefile only have one element. We will work with a higher number of shapefile in other examples.
 
 ```python
 shp_name = 'local_dir/shp_name.shp'
 shp_1 = geopandas.read_file(shp_name)
 ```
 
-assuming the NetCDF lat/lon configuration are not changing for the nc file over the period of the interest we can create the source shapefile by calling the nc file, and the shapefile. To get to that point we call two functions, first of which is ```box```. ```box``` return the min and max latitude and longitude for the given shapefile with a buffer of 1 degree. The box will be used in creating the shapefile from the NetCDF file. it is not necessary to have a huge shapefile showing the mesh of the gridded data, instead, we can only focus on the region of interest. this also increase the intersection function drastically. the second function is ```NetCDF_SHP_lat_lon``` that read the name of a NetCDF file, the box value and the name of the variable latitude and longitude specified in the NetCDF file. In this example as the spatial resolution of the file are all the same we can give the name of of the NetCDF files, ```box_values``` and the name of the latitude and longitude variables which are ```lat``` and ```lon``` respectively.
+assuming the NetCDF lat/lon configuration are not changing for the NetCDF file over the period of the interest we can create the source shapefile by calling the NetCDF file, and the shapefile. To get to that point we call two functions, first of which is ```box```. ```box``` return the min and max latitude and longitude for the given shapefile with a buffer of 1 degree. The box will be used in creating the shapefile from the NetCDF file. it is not necessary to have a huge shapefile showing the mesh of the gridded data, instead, we can only focus on the region of interest. This also decreases the needed time for ```intersection_shp``` function drastically. the second function is ```NetCDF_SHP_lat_lon``` that read the name of a NetCDF file, the box value and the name of the variable latitude and longitude specified in the NetCDF file. In this example as the spatial resolution of the file are all the same we can give the name of the NetCDF files, ```box_values``` and the name of the latitude and longitude variables which are ```lat``` and ```lon``` respectively.
 
 ```python
 box_values = box (shp_name)
@@ -34,3 +34,9 @@ the next step it to intersect the two shapefile, the shapefile of the basin and 
 ```
 shp_int = intersection_shp (shp_1, shp_2)
 ``` 
+
+This function provides all the intersection elements, their field from the first and second shapefile, shp_1 and shp_2. the function also returns the area and per cent of each intersected shapefile in the shp_1 and shp_2.
+
+```
+
+```
