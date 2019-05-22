@@ -1,18 +1,5 @@
 In this example, we extract the average daily temperature for the year 1990 from [WFDEI](https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2014WR015638) data set for a given shapefile, a basin, in Western Canada.
 
-We need the following packages:
-
-```python
-import glob
-import time
-import geopandas
-import netCDF4 as nc4
-import numpy as np
-import pandas as pd
-import xarray as xr
-from shapely.geometry import Polygon
-```
-
 The data is provided in monthly files. To tell the model to get all the NetCDF file with the name 1990 we can write: 
 
 ```python
