@@ -17,12 +17,20 @@ The next step is to provide the target shapefile.
 
 ```python
 shp_name = 'local_dir/shp_name.shp'
+shp_1 = geopandas.read_file(shp_name)
 ```
 
-assuming the netcdf lat/lon cofiguration are not changing for the nc file over the period of the interest we can craet the source shapefile by calling the nc file, and the shapefile. To get to that point we call two functions, first of which is ```box```. ```box``` retunrn the min and max latitue and longtiuteu for the given shapefile with buffer of 1 degree. The box will be used in creating the shapefile from the netcdf file. it is not necessary to have a huge shapefile showing the mesh of the gridded data, instead we can only focuse on the region of interest. this also increas the intersection function drastically. 
+assuming the NetCDF lat/lon configuration are not changing for the nc file over the period of the interest we can create the source shapefile by calling the nc file, and the shapefile. To get to that point we call two functions, first of which is ```box```. ```box``` return the min and max latitude and longitude for the given shapefile with a buffer of 1 degree. The box will be used in creating the shapefile from the NetCDF file. it is not necessary to have a huge shapefile showing the mesh of the gridded data, instead, we can only focus on the region of interest. this also increase the intersection function drastically. the second function is ```NetCDF_SHP_lat_lon``` that read the name of a NetCDF file, the box value and the name of the variable latitude and longitude specified in the NetCDF file. In this example as the spatial resolution of the file are all the same we can give the name of of the NetCDF files, ```box_values``` and the name of the latitude and longitude variables which are ```lat``` and ```lon``` respectively.
 
 ```python
 box_values = box (shp_name)
-shp_2 = NetCDF_SHP_lat_lon ('//datastore/GLOBALWATER/giws_research_water_share/ClimateForcing_Data/ClimateForcing_WFDEI/WFDEI_05d24hr/Rainf_daily_WFDEI_CRU/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon')
+shp_2 = NetCDF_SHP_lat_lon('local_dir/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon')
     shp_int = intersection_shp (shp_1, shp_2)
     data = area_ave (shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon')
+```
+
+the next step it to intersect the two shapefile, the shapefile of the basin and the shapefile of the NetCDF file, with ```intersection_shp``` function. The function doesn't really care about the order of the shapefile but the order is important for the future functions that will read the NetCDF files.
+
+```
+shp_int = intersection_shp (shp_1, shp_2)
+``` 
