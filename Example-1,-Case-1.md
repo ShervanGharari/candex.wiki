@@ -35,10 +35,6 @@ We can visualize the basin shapefile:
 ```python
 shp_1.plot(facecolor='none', edgecolor='k')
 ```
-
-```python
-![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_int_shp.jpg)
-```
 ![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_int_shp.jpg)
 
 assuming the NetCDF latitude/longitude configuration are not changing for the NetCDF file over the period of the interest we can create the source shapefile by calling the NetCDF file, and the shapefile. To get to that point we call two functions, first of which is ```box```. ```box``` return the min and max latitude and longitude for the given shapefile with a buffer of 1 degree. The box will be used in creating the shapefile from the NetCDF file. it is not necessary to have a huge shapefile showing the mesh of the gridded data, instead, we can only focus on the region of interest. This also decreases the needed time for ```intersection_shp``` function drastically. the second function is ```NetCDF_SHP_lat_lon``` that read the name of a NetCDF file, the box value and the name of the variable latitude and longitude specified in the NetCDF file. In this example as the spatial resolution of the file are all the same we can give the name of the NetCDF files, ```box_values``` and the name of the latitude and longitude variables which are ```lat``` and ```lon``` respectively.
@@ -49,14 +45,18 @@ shp_2 = NetCDF_SHP_lat_lon('local_dir/Rainf_daily_WFDEI_CRU_201612.nc',box_value
     shp_int = intersection_shp (shp_1, shp_2)
     data = area_ave (shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon')
 ```
+This shapefile will show the grid of the NetCDF file in the box of interest.
+![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_netcdf_shp.jpg)
 
 the next step it to intersect the two shapefile, the shapefile of the basin and the shapefile of the NetCDF file, with ```intersection_shp``` function. The function doesn't really care about the order of the shapefile but the order is important for the future functions that will read the NetCDF files.
 
 ```python
 shp_int = intersection_shp (shp_1, shp_2)
 ``` 
+The intersection shapefile look like:
+![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_int_shp.jpg)
 
-This function provides all the intersection elements, their field from the first and second shapefile, shp_1 and shp_2. the function also returns the area and per cent of each intersected shapefile in the shp_1 and shp_2.
+This function provides all the intersection elements, their field from the first and second shapefile, shp_1 and shp_2. the function also returns the area and per cent of each intersected shapefile in the shp_1 and shp_2. we can show the field of the intersection function by using ```print```:
 
 Next, we call the function area_ave. area_ave, takes in many inputs including the target latitude and longitude that should be read from the NetCDF file, the weight which is assigned to that latitude and longitude, nc_name that it should iterate for, the variable name, in this case, air temperature, 'Tair', the name of time dimensions, in this case 'tstep', name of latitude and longitude dimension, for this case ```lat``` and ```lon```, the name of the variable latitude and longitude, in this case ```lat``` and ```lon```. To get this information look [here] (https://github.com/ShervanGharari/Quick_Start_for_NetCDF/wiki/Reading-and-writing-of-NetCDF-files). Most importantly, the case number should be provided. As our case is a gridded data set with dimensions, ```lon*lat*time``` or ```time*lat*lon``` togheter with 1-dimensional latitude and longitude we should set case as 1:
 
@@ -71,6 +71,8 @@ The data can be plotted as well:
 
 ```python
 import matplotlib.pyplot as plt
-plt.plot(data)
+plt.plot(data-273) # the original data is in Kelvin and we convert it to degree Celsius 
 ```
+
+![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_temprature.jpg)
 
