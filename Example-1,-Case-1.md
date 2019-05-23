@@ -1,24 +1,28 @@
 In this example, we extract the average daily temperature for the year 1990 from [WFDEI](https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2014WR015638) data set for a given shapefile, a basin, in Western Canada.
 
-The data is provided in monthly files. To tell the model to get all the NetCDF file with the name 1990 we can write: 
+The data is provided in monthly files. To tell the model to get all the NetCDF file with the name 1990s we can write: 
 
 ```python
-nc_name = 'local_dir/*1990*.nc' # the local directory should be copied and pasted here.
+# all the nc file for 1990s will be read (time period of ten years, 01-01-1990 to 31-12-1999)
+nc_name = 'local_dir/*199*.nc' # the local directory should be copied and pasted here.
 ```
 
-To get the data for 1990s or the entire period one could write:
+To get the data for 1990 or the entire period one could write:
 
 ```python
-nc_name = 'local_dir/*199*.nc' # all the nc file for 1990s will be ready (time period ot ten years, 01-01-1990 to 31-12-1999)
+nc_name = 'local_dir/*1990*.nc'
 nc_name = 'local_dir/*.nc' # all the nc files will be read
 ```
 
-The next step is to provide the target shapefile. In this example, the target shapefile only have one element. We will work with a higher number of shapefile in other examples.
+The next step is to provide the target shapefile.
 
 ```python
-shp_name = 'local_dir/shp_name.shp'
+shp_name = 'local_dir/shp_name.shp' # read the target shapefile
 shp_1 = geopandas.read_file(shp_name)
 ```
+
+In this example, the target shapefile only have one element. The ```read_netcdf_lat_lon``` can only work with a shapefile with one element. We will work with a higher number of shapefile in another examples.
+
 
 We recommend that target shapefile, shp_1 includes three fields representing latitude, longitude and ID of the shape it contains. the latitude and longitude are important for saving the result in a NetCDF format and doing further analyses or manipulation on the data with the function of this package. We can check this by ```print```.
 
@@ -78,3 +82,17 @@ plt.plot(data-273) # the original data is in Kelvin and we convert it to degree 
 
 ![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_temprature.jpg)
 
+
+# code
+```python
+nc_name = '//datastore/GLOBALWATER/giws_research_water_share/ClimateForcing_Data/ClimateForcing_WFDEI/WFDEI_05d24hr/Tair_daily_WFDEI/*199*.nc' # the local directory should be copied and pasted here.
+# shp_name = 'C:/Users/shg096/Dropbox/Individual_Shape_Meuse/Individual_Shape_Meuse/Meuse_HYPE_01/Meuse_HYPE_01.shp'
+shp_name = 'W:/Mo/Bow_oldman/Bow/Bow.shp'
+shp_1 = geopandas.read_file(shp_name)
+box_values = box (shp_name)
+print(box_values)
+shp_2 = NetCDF_SHP_lat_lon('//datastore/GLOBALWATER/giws_research_water_share/ClimateForcing_Data/ClimateForcing_WFDEI/WFDEI_05d24hr/Rainf_daily_WFDEI_CRU/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon')
+shp_int = intersection_shp (shp_1, shp_2)
+case = 1
+data = area_ave (case, shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon','lat','lon')
+```
