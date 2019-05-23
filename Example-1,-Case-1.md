@@ -46,6 +46,7 @@ shp_2 = NetCDF_SHP_lat_lon('local_dir/Rainf_daily_WFDEI_CRU_201612.nc',box_value
     data = area_ave (shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon')
 ```
 This shapefile will show the grid of the NetCDF file in the box of interest.
+
 ![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_netcdf_shp.jpg)
 
 the next step it to intersect the two shapefile, the shapefile of the basin and the shapefile of the NetCDF file, with ```intersection_shp``` function. The function doesn't really care about the order of the shapefile but the order is important for the future functions that will read the NetCDF files.
@@ -54,6 +55,7 @@ the next step it to intersect the two shapefile, the shapefile of the basin and 
 shp_int = intersection_shp (shp_1, shp_2)
 ``` 
 The intersection shapefile look like:
+
 ![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_int_shp.jpg)
 
 This function provides all the intersection elements, their field from the first and second shapefile, shp_1 and shp_2. the function also returns the area and per cent of each intersected shapefile in the shp_1 and shp_2. we can show the field of the intersection function by using ```print```:
@@ -70,8 +72,8 @@ If everything goes fine the data should contain 365 days of temperature that is 
 The data can be plotted as well:
 
 ```python
-import matplotlib.pyplot as plt
-plt.plot(data-273) # the original data is in Kelvin and we convert it to degree Celsius 
+import matplotlib.pyplot as plt # calling the package for plotting
+plt.plot(data-273) # the original data is in Kelvin and we convert it to degree Celsius for plotting by subtracting 273
 ```
 
 ![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_temprature.jpg)
