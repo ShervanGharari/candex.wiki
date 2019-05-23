@@ -71,7 +71,7 @@ case = 1
 data = area_ave (case, shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon','lat','lon')
 ```
 
-If everything goes fine the data should contain 365 days of temperature that is an average temperature of the Bow basin in Western Canada.
+If everything goes fine the data should contain 3652 days of temperature that is an average temperature of the Bow basin in Western Canada.
 
 The data can be plotted as well:
 
