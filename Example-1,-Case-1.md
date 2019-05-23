@@ -20,7 +20,25 @@ shp_name = 'local_dir/shp_name.shp'
 shp_1 = geopandas.read_file(shp_name)
 ```
 
-We recommend that target shapefile, shp_1 includes three fields representing latitude, longitude and ID of the shape it contains. the latitude and longitude are important for saving the result in a NetCDF format and doing further analyses or manipulation on the data with the function of this package.
+We recommend that target shapefile, shp_1 includes three fields representing latitude, longitude and ID of the shape it contains. the latitude and longitude are important for saving the result in a NetCDF format and doing further analyses or manipulation on the data with the function of this package. We can check this by ```print```.
+
+```python
+print(shp_1)
+```
+
+```python
+
+```
+
+We can visualize the basin shapefile:
+
+```python
+shp_1.plot(facecolor='none', edgecolor='k')
+```
+
+```python
+
+```
 
 assuming the NetCDF latitude/longitude configuration are not changing for the NetCDF file over the period of the interest we can create the source shapefile by calling the NetCDF file, and the shapefile. To get to that point we call two functions, first of which is ```box```. ```box``` return the min and max latitude and longitude for the given shapefile with a buffer of 1 degree. The box will be used in creating the shapefile from the NetCDF file. it is not necessary to have a huge shapefile showing the mesh of the gridded data, instead, we can only focus on the region of interest. This also decreases the needed time for ```intersection_shp``` function drastically. the second function is ```NetCDF_SHP_lat_lon``` that read the name of a NetCDF file, the box value and the name of the variable latitude and longitude specified in the NetCDF file. In this example as the spatial resolution of the file are all the same we can give the name of the NetCDF files, ```box_values``` and the name of the latitude and longitude variables which are ```lat``` and ```lon``` respectively.
 
