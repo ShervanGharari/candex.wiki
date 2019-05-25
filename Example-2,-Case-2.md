@@ -53,5 +53,5 @@ plt.plot(data-273)
 ```
 
 
-## way to convert the modeling approach to the modeling approach
+## 
  
