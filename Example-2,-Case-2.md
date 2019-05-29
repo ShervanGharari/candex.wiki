@@ -3,17 +3,18 @@ in this example, we try to read the variable of NetCDF files that are on rotated
 1. Rotated latitude and longitude
 2. the longitude starts from 0 and ends at 360. this is different from the commonly used shapefiles that start from -180 to +180 and the intersection of the two may not work
 
-## way 1 to convert the shapefile from -180-180 to 0-360 degree
+## Solution 1 - Convert the shapefile from -180 to 180 into 0 to 360 degree
 
-the bow river basin is located in the western hemisphere with negative longitude. The negative longitude should be sum to 360 to be compatible with 0-360 degree. This can easily be done in Matlab:
+The bow river basin is located in the western hemisphere with negative longitude. The negative longitude should be sum to 360 to be compatible with 0-360 degree. This can easily be done in Matlab:
 
 ```
+% this is for matlab
 shapefile = shaperead('name_of_shapefile');
 shapefile.X = shapefile.X +360;
 shapewrite (shapefile, 'name_of_shapefile_360');
 ```
 
-We can use the name_of_shapefile_360 to perform the data extraction from the NetCDF file with rotate latitutde and longtitute.
+We can use the name_of_shapefile_360 to perform the data extraction from the NetCDF file with rotate latitude and longitude.
 
 ```python
 nc_name = 'local_dir/*1990*.nc'
@@ -21,37 +22,33 @@ shp_name = shp_name = 'local_dir/shp_name.shp' # read the target shapefile
 shp_1 = gpd.read_file(shp_name)
 ```
 
-```python
-#print(shp_1.crs)
-shp_1.crs = {'init': 'epsg:4326'} # setting the cordinate
-```
+Finding the box for the region of interested.
 
 ```python
 box_values = box (shp_name)
 print(box_values)
 ```
-
+Then, we create the mesh from the netCDF for the region of interest and assign geo-referencing to it. This georeferencing should be exactly the same as shp_1 in this case WGS1984.
 
 ```python
 shp_2 = NetCDF_SHP_lat_lon(nc_name,box_values,'latitude','longitude')
 #shp_2.crs = {'init': 'epsg:4326'}
 ```
 
+We interesect the two shapefile to have their portion in each other.
+
 ```python
 shp_int = intersection_shp (shp_1, shp_2)
 ```
-
-
-
+We can read the netCDF file for the target lattitue and longtitud. It should be noted that the ```case=2``` as we are working with rotated lat/lon cordinates.
 ```python
 case = 2
 data = area_ave (case, shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'TMP_40maboveground','time','latitude','longitude','y','x')
 ```
-
+knowing the data is in Kelvin
 ```python
-plt.plot(data-273)
+plt.plot(data-273) # to convert the data from Kelvin to Celciuse.
 ```
-
 
 ## 
  
