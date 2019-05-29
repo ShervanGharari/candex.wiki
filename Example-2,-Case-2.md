@@ -31,8 +31,8 @@ print(box_values)
 Then, we create the mesh from the netCDF for the region of interest and assign geo-referencing to it. This georeferencing should be exactly the same as shp_1 in this case WGS1984.
 
 ```python
-shp_2 = NetCDF_SHP_lat_lon(nc_name,box_values,'latitude','longitude')
-#shp_2.crs = {'init': 'epsg:4326'}
+shp_2 = NetCDF_SHP_lat_lon(nc_name,box_values,'latitude','longitude',False) # False keep the cordinate of the 
+shp_2.crs = {'init': 'epsg:4326'} # similar referencing as shp_1
 ```
 
 We intersect the two shapefile to have their portion in each other.
@@ -40,15 +40,20 @@ We intersect the two shapefile to have their portion in each other.
 ```python
 shp_int = intersection_shp (shp_1, shp_2)
 ```
+
 We can read the netCDF file for the target lattitue and longtitud. It should be noted that the ```case=2``` as we are working with rotated lat/lon cordinates.
+
 ```python
 case = 2
 data = area_ave (case, shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'TMP_40maboveground','time','latitude','longitude','y','x')
 ```
+
 knowing the data is in Kelvin
+
 ```python
-plt.plot(data-273) # to convert the data from Kelvin to Celciuse.
+plt.plot(data-273) # to convert the data from Kelvin to Celsius.
 ```
 
 ## Solution 2 - set the flag as true to convert the netCDF file 0 to 360 degree to -180 to 180
 
+In this solution, everything is similar to solution 1. The difference is only that we read the shp and not shp_1_360 and subsequently, the flag for the ```box``` is set to ```True```.
