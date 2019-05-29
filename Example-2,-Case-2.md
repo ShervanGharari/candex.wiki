@@ -35,7 +35,7 @@ shp_2 = NetCDF_SHP_lat_lon(nc_name,box_values,'latitude','longitude')
 #shp_2.crs = {'init': 'epsg:4326'}
 ```
 
-We interesect the two shapefile to have their portion in each other.
+We intersect the two shapefile to have their portion in each other.
 
 ```python
 shp_int = intersection_shp (shp_1, shp_2)
@@ -50,5 +50,5 @@ knowing the data is in Kelvin
 plt.plot(data-273) # to convert the data from Kelvin to Celciuse.
 ```
 
-## 
- 
+## Solution 2 - set the flag as true to convert the netCDF file 0 to 360 degree to -180 to 180
+
