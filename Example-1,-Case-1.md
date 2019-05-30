@@ -45,7 +45,7 @@ assuming the NetCDF latitude/longitude configuration are not changing for the Ne
 
 ```python
 box_values = box (shp_name)
-shp_2 = NetCDF_SHP_lat_lon('local_dir/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon')
+shp_2 = NetCDF_SHP_lat_lon('local_dir/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon',False)
     shp_int = intersection_shp (shp_1, shp_2)
     data = area_ave (shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon')
 ```
@@ -91,7 +91,7 @@ shp_name = 'W:/Mo/Bow_oldman/Bow/Bow.shp'
 shp_1 = geopandas.read_file(shp_name)
 box_values = box (shp_name)
 print(box_values)
-shp_2 = NetCDF_SHP_lat_lon('//datastore/GLOBALWATER/giws_research_water_share/ClimateForcing_Data/ClimateForcing_WFDEI/WFDEI_05d24hr/Rainf_daily_WFDEI_CRU/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon')
+shp_2 = NetCDF_SHP_lat_lon('//datastore/GLOBALWATER/giws_research_water_share/ClimateForcing_Data/ClimateForcing_WFDEI/WFDEI_05d24hr/Rainf_daily_WFDEI_CRU/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon',False)
 shp_int = intersection_shp (shp_1, shp_2)
 case = 1
 data = area_ave (case, shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon','lat','lon')
