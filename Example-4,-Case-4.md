@@ -4,6 +4,7 @@
 nc_name = 'C:/Users/shg096/Dropbox/Tair_daily_WFDEI_197901.nc'
 nc_name = 'C:/Users/shg096/Dropbox/Tair_daily_WFDEI_197901_cropped.nc' # cropped to the region of interest with
 #$ ncea -d lat,35.0,50.0 -d lon,-90.0,-70.0 Tair_daily_WFDEI_197901.nc Tair_daily_WFDEI_197901_cropped.nc
+#$ cdo sellonlatbox,270,290,35,45 TMP.nc TMP_cropped.nc # for rotated lat lon
 shp_name = 'F:/Intercomparison/VIC_GRU/Erie_subwatershed/4_LEB_boundary_subwatershed.shp' # 492 shapes in the shapefile
 
 shp_1 = gpd.read_file(shp_name)
