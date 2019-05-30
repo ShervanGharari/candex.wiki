@@ -1,5 +1,5 @@
 ## code
-
+```python
 # example for many shapefile
 nc_name = 'C:/Users/shg096/Dropbox/Tair_daily_WFDEI_197901.nc'
 nc_name = 'C:/Users/shg096/Dropbox/Tair_daily_WFDEI_197901_cropped.nc' # cropped to the region of interest with
@@ -30,3 +30,4 @@ for i in np.arange(shp_1.shape[0]):
         data_all = np.vstack((data_all, data))
     else:
         data_all = data
+```
