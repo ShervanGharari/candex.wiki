@@ -60,7 +60,7 @@ In this solution, everything is similar to solution 1. The difference is only th
 
 
 ## code for solution 1
-
+```python
 import matplotlib.pyplot as plt
 nc_name = 'local-path/TMP01.nc' # the local directory should be copied and pasted here.
 shp_name = 'local-path/Bow_360.shp' # laoding the corrected shapefile for 0 to 360
@@ -72,9 +72,9 @@ shp_int = intersection_shp (shp_1, shp_2) # intersection
 case = 2 # make sure the case is set to 2 as we are working with rotated nc files.
 data = area_ave (case, shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'TMP_40maboveground','time','latitude','longitude','y','x')
 plt.plot(data-273.3) # Kelvin to Celciuse degree
-
+```
 ## code for solution 2
-
+```python
 import matplotlib.pyplot as plt
 nc_name = 'local-path/2005/TMP01.nc' # the local directory should be copied and pasted here.
 shp_name = 'local-path/Bow.shp' # laoding the corrected shapefile for -180 to 180
@@ -86,3 +86,4 @@ shp_int = intersection_shp (shp_1, shp_2) # intersection
 case = 2 # make sure the case is set to 2 as we are working with rotated nc files.
 data = area_ave (case, shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'TMP_40maboveground','time','latitude','longitude','y','x')
 plt.plot(data-273.3) # Kelvin to Celciuse degree
+```
