@@ -5,12 +5,12 @@ This example is similar to example 1 with the difference that the shapefile incl
 first we read the name of the NetCDF files and also the shape file
 
 ```python
-nc_name = '//datastore/GLOBALWATER/giws_research_water_share/ClimateForcing_Data/\
-ClimateForcing_WFDEI/WFDEI_05d24hr/Tair_daily_WFDEI/*2010*.nc' # the local directory should be copied and pasted here.
-shp_name = 'F:/Intercomparison/VIC_GRU/Erie_subwatershed/4_LEB_boundary_subwatershed.shp'
+nc_name = 'local_dir/*2010*.nc' # the local directory should be copied and pasted here, data from 2010
+shp_name = 'local_dir/Lake_Erie.shp'
 shp_1 = gpd.read_file(shp_name)
 shp_1.crs = {'init': 'epsg:4326'} # setting the cordinate system in case it doesnt exists
 ```
+[!image](https://github.com/ShervanGharari/candex/blob/master/figures/example4/Example4_basin.jpg)
 The we creat the shapefile from the netcdf file assuming that the NetCDF files remains the over time in resolution.
 ```python
 box_value = box (shp_1)
