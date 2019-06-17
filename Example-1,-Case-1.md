@@ -21,17 +21,21 @@ shp_name = 'local_dir/shp_name.shp' # read the target shapefile
 shp_1 = geopandas.read_file(shp_name)
 ```
 
-In this example, the target shapefile only have one element. The ```read_netcdf_lat_lon``` can only work with a shapefile with one element. We will work with a higher number of shapefile in another examples.
+In this example, the target shapefile only have one element. The ```read_netcdf_lat_lon``` can only work with a shapefile with one element. We will work with a higher number of shapefile in another example.
 
 
-We recommend that target shapefile, shp_1 includes three fields representing latitude, longitude and ID of the shape it contains. the latitude and longitude are important for saving the result in a NetCDF format and doing further analyses or manipulation on the data with the function of this package. We can check this by ```print```.
+We recommend that target shapefile, shp_1 includes three fields representing latitude, longitude and ID of the shape it contains. The latitude and longitude are important for saving the result in a NetCDF format and doing further analyses or manipulation on the data with the function of this package. We can check this by ```print```.
 
 ```python
 print(shp_1)
 ```
 
 ```python
+ Station                StationNam    Stn_UID      Shp_Area  Shp_Perime  \
+0  05BN012  BOW RIVER NEAR THE MOUTH  05BN012_1  25278.006752  1649.59882   
 
+                                            geometry  
+0  POLYGON ((-116.4585412844445 51.72693181550093...  
 ```
 
 We can visualize the basin shapefile:
@@ -46,8 +50,6 @@ assuming the NetCDF latitude/longitude configuration are not changing for the Ne
 ```python
 box_values = box (shp_name)
 shp_2 = NetCDF_SHP_lat_lon('local_dir/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon',False)
-    shp_int = intersection_shp (shp_1, shp_2)
-    data = area_ave (shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon')
 ```
 This shapefile will show the grid of the NetCDF file in the box of interest.
 
@@ -67,8 +69,13 @@ This function provides all the intersection elements, their field from the first
 Next, we call the function area_ave. area_ave, takes in many inputs including the target latitude and longitude that should be read from the NetCDF file, the weight which is assigned to that latitude and longitude, nc_name that it should iterate for, the variable name, in this case, air temperature, 'Tair', the name of time dimensions, in this case 'tstep', name of latitude and longitude dimension, for this case ```lat``` and ```lon```, the name of the variable latitude and longitude, in this case ```lat``` and ```lon```. To get this information look [here] (https://github.com/ShervanGharari/Quick_Start_for_NetCDF/wiki/Reading-and-writing-of-NetCDF-files). Most importantly, the case number should be provided. As our case is a gridded data set with dimensions, ```lon*lat*time``` or ```time*lat*lon``` togheter with 1-dimensional latitude and longitude we should set case as 1:
 
 ```python
+lat = np.array(shp_int.S_2_lat) # from data frame to numpy array
+lon = np.array(shp_int.S_2_lon) # from data frame to numpy array
+W   = np.array(shp_int.AP1N) # from data frame to numpy array
+
 case = 1
-data = area_ave (case, shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon','lat','lon')
+data = area_ave (case, lat, lon, W,\
+                 nc_name,'Tair','tstep','lat','lon','lat','lon')
 ```
 
 If everything goes fine the data should contain 3652 days of temperature that is an average temperature of the Bow basin in Western Canada.
@@ -85,14 +92,36 @@ plt.plot(data-273) # the original data is in Kelvin and we convert it to degree 
 
 # code
 ```python
-nc_name = '//datastore/GLOBALWATER/giws_research_water_share/ClimateForcing_Data/ClimateForcing_WFDEI/WFDEI_05d24hr/Tair_daily_WFDEI/*199*.nc' # the local directory should be copied and pasted here.
-# shp_name = 'C:/Users/shg096/Dropbox/Individual_Shape_Meuse/Individual_Shape_Meuse/Meuse_HYPE_01/Meuse_HYPE_01.shp'
-shp_name = 'W:/Mo/Bow_oldman/Bow/Bow.shp'
-shp_1 = geopandas.read_file(shp_name)
+nc_name = 'local_dir/*199*.nc' # the local directory should be copied and pasted here.
+shp_name = 'local_dir/Bow.shp'
+shp_1 = gpd.read_file(shp_name)
+shp_1.crs = {'init': 'epsg:4326'} # setting the cordinate system in case it doesn't exists
+print(shp_1)
+shp_1.plot(facecolor='none', edgecolor='k')
+plt.savefig('local_dir/bow_shp.jpg')
 box_values = box (shp_name)
 print(box_values)
-shp_2 = NetCDF_SHP_lat_lon('//datastore/GLOBALWATER/giws_research_water_share/ClimateForcing_Data/ClimateForcing_WFDEI/WFDEI_05d24hr/Rainf_daily_WFDEI_CRU/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon',False)
+##
+shp_2 = NetCDF_SHP_lat_lon('local_dir/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon',False)
+shp_2.crs = {'init': 'epsg:4326'} # setting the cordinate system in case it doesnt exists
+shp_2.plot(facecolor='none', edgecolor='k')
+plt.savefig('local_dir/netcdf_shp.jpg')
+##
+
 shp_int = intersection_shp (shp_1, shp_2)
+shp_int.plot(facecolor='none', edgecolor='k')
+plt.savefig('local_dir/int_shp.jpg')
+print(shp_int.columns)
+
+
+lat = np.array(shp_int.S_2_lat)
+lon = np.array(shp_int.S_2_lon)
+W   = np.array(shp_int.AP1N)
+
 case = 1
-data = area_ave (case, shp_int.S_2_lat, shp_int.S_2_lon, shp_int.AREA_PER_1, nc_name,'Tair','tstep','lat','lon','lat','lon')
+data = area_ave (case, lat, lon, W,\
+                 nc_name,'Tair','tstep','lat','lon','lat','lon')
+
+plt.plot(data-273)
+plt.savefig('local_dir/temprature.jpg')
 ```
