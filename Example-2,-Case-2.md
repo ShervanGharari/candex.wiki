@@ -21,6 +21,7 @@ nc_name = 'local_dir/TMP01.nc'
 shp_name = shp_name = 'local_dir/shp_name.shp' # read the target shapefile
 shp_1 = gpd.read_file(shp_name)
 ```
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example2/Example2a_basin.jpg)
 
 Finding the box for the region of interested.
 
@@ -34,12 +35,14 @@ Then, we create the mesh from the netCDF for the region of interest and assign g
 shp_2 = NetCDF_SHP_lat_lon(nc_name,box_values,'latitude','longitude',False) # False keep the cordinate of the 
 shp_2.crs = {'init': 'epsg:4326'} # similar referencing as shp_1
 ```
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example2/Example2a_netcdf_shp.jpg)
 
 We intersect the two shapefile to have their portion in each other.
 
 ```python
 shp_int = intersection_shp (shp_1, shp_2)
 ```
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example2/Example2a_intersection.jpg)
 
 We can read the netCDF file for the target latitude and longitude. It should be noted that the ```case=2``` as we are working with rotated lat/lon coordinates.
 
@@ -53,6 +56,7 @@ knowing the data is in Kelvin
 ```python
 plt.plot(data-273) # to convert the data from Kelvin to Celsius.
 ```
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example2/Example2a_temprature.jpg)
 
 ## Solution 2 - set the flag as true to convert the netCDF file 0 to 360 degree to -180 to 180
 
