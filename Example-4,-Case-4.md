@@ -50,10 +50,10 @@ for i in IDs_from_int:
         data_all = data
 ```
 
-```
+```python
 plt.plot(data_all.transpose()-273.3)
-![image](https://github.com/ShervanGharari/candex/blob/master/figures/example4/Example4_temprature.jpg)
 ```
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example4/Example4_temprature.jpg)
 
 ## code
 ```python
