@@ -10,7 +10,7 @@ shp_name = 'local_dir/Lake_Erie.shp'
 shp_1 = gpd.read_file(shp_name)
 shp_1.crs = {'init': 'epsg:4326'} # setting the cordinate system in case it doesnt exists
 ```
-[!image](https://github.com/ShervanGharari/candex/blob/master/figures/example4/Example4_basin.jpg)
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example4/Example4_basin.jpg)
 The we creat the shapefile from the netcdf file assuming that the NetCDF files remains the over time in resolution.
 ```python
 box_value = box (shp_1)
