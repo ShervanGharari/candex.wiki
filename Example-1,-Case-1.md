@@ -39,7 +39,7 @@ We can visualize the basin shapefile:
 ```python
 shp_1.plot(facecolor='none', edgecolor='k')
 ```
-![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_bow_shp.jpg)
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example1/Example1_bow_shp.jpg)
 
 assuming the NetCDF latitude/longitude configuration are not changing for the NetCDF file over the period of the interest we can create the source shapefile by calling the NetCDF file, and the shapefile. To get to that point we call two functions, first of which is ```box```. ```box``` return the min and max latitude and longitude for the given shapefile with a buffer of 1 degree. The box will be used in creating the shapefile from the NetCDF file. it is not necessary to have a huge shapefile showing the mesh of the gridded data, instead, we can only focus on the region of interest. This also decreases the needed time for ```intersection_shp``` function drastically. the second function is ```NetCDF_SHP_lat_lon``` that read the name of a NetCDF file, the box value and the name of the variable latitude and longitude specified in the NetCDF file. In this example as the spatial resolution of the file are all the same we can give the name of the NetCDF files, ```box_values``` and the name of the latitude and longitude variables which are ```lat``` and ```lon``` respectively.
 
@@ -51,7 +51,7 @@ shp_2 = NetCDF_SHP_lat_lon('local_dir/Rainf_daily_WFDEI_CRU_201612.nc',box_value
 ```
 This shapefile will show the grid of the NetCDF file in the box of interest.
 
-![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_netcdf_shp.jpg)
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example1/Example1_netcdf_shp.jpg)
 
 the next step it to intersect the two shapefile, the shapefile of the basin and the shapefile of the NetCDF file, with ```intersection_shp``` function. The function doesn't really care about the order of the shapefile but the order is important for the future functions that will read the NetCDF files.
 
@@ -60,7 +60,7 @@ shp_int = intersection_shp (shp_1, shp_2)
 ``` 
 The intersection shapefile look like:
 
-![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_int_shp.jpg)
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example1/Example1_int_shp.jpg)
 
 This function provides all the intersection elements, their field from the first and second shapefile, shp_1 and shp_2. the function also returns the area and per cent of each intersected shapefile in the shp_1 and shp_2. we can show the field of the intersection function by using ```print```:
 
@@ -80,7 +80,7 @@ import matplotlib.pyplot as plt # calling the package for plotting
 plt.plot(data-273) # the original data is in Kelvin and we convert it to degree Celsius for plotting by subtracting 273
 ```
 
-![image](https://github.com/ShervanGharari/candex/blob/master/examples/Example1_temprature.jpg)
+![image](https://github.com/ShervanGharari/candex/blob/master/figures/example1/Example1_temprature.jpg)
 
 
 # code
