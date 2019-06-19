@@ -99,7 +99,7 @@ shp_1.crs = {'init': 'epsg:4326'} # setting the cordinate system in case it does
 print(shp_1)
 shp_1.plot(facecolor='none', edgecolor='k')
 plt.savefig('local_dir/bow_shp.jpg')
-box_values = box (shp_name)
+box_values = box (shp_name,1)
 print(box_values)
 ##
 shp_2 = NetCDF_SHP_lat_lon('local_dir/Rainf_daily_WFDEI_CRU_201612.nc',box_values,'lat','lon',False)
