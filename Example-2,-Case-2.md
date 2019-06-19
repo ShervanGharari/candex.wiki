@@ -26,7 +26,7 @@ shp_1 = gpd.read_file(shp_name)
 Finding the box for the region of interested.
 
 ```python
-box_values = box (shp_name)
+box_values = box (shp_name,1) # buffer of 1 degree
 print(box_values)
 ```
 Then, we create the mesh from the netCDF for the region of interest and assign geo-referencing to it. This georeferencing should be exactly the same as shp_1 in this case WGS1984.
