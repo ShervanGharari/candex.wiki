@@ -86,7 +86,7 @@ shp_1 = gpd.read_file(shp_name)
 shp_1.crs = {'init': 'epsg:4326'} # setting the cordinate
 shp_1.plot(facecolor='none', edgecolor='k')
 
-box_values = box (shp_name)
+box_values = box (shp_name,1)
 
 shp_2 = NetCDF_SHP_lat_lon(nc_name,box_values,'latitude','longitude', False)
 shp_2.crs = {'init': 'epsg:4326'}
@@ -117,7 +117,7 @@ shp_1 = gpd.read_file(shp_name)
 shp_1.crs = {'init': 'epsg:4326'} # setting the cordinate
 shp_1.plot(facecolor='none', edgecolor='k')
 
-box_values = box (shp_name)
+box_values = box (shp_name,1)
 
 shp_2 = NetCDF_SHP_lat_lon(nc_name,box_values,'latitude','longitude', True)
 shp_2.crs = {'init': 'epsg:4326'}
